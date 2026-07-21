@@ -3,13 +3,22 @@
   "use strict";
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- Nav: solid on scroll ---------- */
+  /* ---------- Nav: solid on scroll, flips to dark chrome over the ink zone ---------- */
   var nav = document.getElementById("nav");
+  var inkZoneStart = null;
+  var bookingEl = document.getElementById("booking");
+  if (bookingEl) inkZoneStart = bookingEl;
   function onScroll() {
-    if (nav) nav.classList.toggle("is-scrolled", window.scrollY > 40);
+    if (!nav) return;
+    nav.classList.toggle("is-scrolled", window.scrollY > 40);
+    if (inkZoneStart) {
+      var navH = nav.getBoundingClientRect().height || 72;
+      nav.classList.toggle("is-dark", inkZoneStart.getBoundingClientRect().top <= navH);
+    }
   }
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
 
   /* ---------- Mobile menu ---------- */
   var burger = document.getElementById("burger");
@@ -83,17 +92,17 @@
     counters.forEach(function (el) { cio.observe(el); });
   }
 
-  /* ---------- Hero: settle-in entrance for the film stack + ink-bar under the accent word ---------- */
+  /* ---------- Screening: settle the Ken-Burns zoom once the frame is in view ---------- */
   (function () {
-    var hero = document.querySelector(".hero");
-    var stack = document.getElementById("heroStack");
-    if (!hero) return;
-    requestAnimationFrame(function () {
-      requestAnimationFrame(function () {
-        if (stack) stack.classList.remove("is-entering");
-        hero.classList.add("is-inked");
+    var frame = document.getElementById("screening");
+    if (!frame) return;
+    if (reduce || !("IntersectionObserver" in window)) { frame.classList.add("is-in"); return; }
+    var sio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { frame.classList.add("is-in"); sio.unobserve(entry.target); }
       });
-    });
+    }, { threshold: 0.3 });
+    sio.observe(frame);
   })();
 
   /* ---------- Atmosphere: play video tiles on hover if a source exists ---------- */
@@ -184,92 +193,7 @@
       btn.addEventListener("pointerdown", function () { ts = 0.96; run(); });   // respond on press
       window.addEventListener("pointerup", function () { ts = 1; run(); });
     });
-
-    // Hero film stack — each photo drifts on its own depth (closer = travels more).
-    var heroSection = document.getElementById("heroSection");
-    var films = Array.prototype.slice.call(document.querySelectorAll(".film"));
-    var depthOf = { "film--front": 1, "film--back-left": 0.5, "film--back-right": 0.62 };
-    if (heroSection && films.length) {
-      var filmState = films.map(function (el) {
-        var depth = 0.6;
-        for (var k in depthOf) { if (el.classList.contains(k)) { depth = depthOf[k]; break; } }
-        return { el: el, depth: depth, px: 0, py: 0, tx: 0, ty: 0, raf: null };
-      });
-      function filmFrame(s) {
-        return function tick() {
-          s.px += (s.tx - s.px) * 0.09;
-          s.py += (s.ty - s.py) * 0.09;
-          s.el.style.setProperty("--px", s.px.toFixed(2) + "px");
-          s.el.style.setProperty("--py", s.py.toFixed(2) + "px");
-          s.el.style.setProperty("--rx", (s.px * 0.018).toFixed(3) + "deg");
-          if (Math.abs(s.tx - s.px) > 0.05 || Math.abs(s.ty - s.py) > 0.05) s.raf = requestAnimationFrame(tick);
-          else s.raf = null;
-        };
-      }
-      heroSection.addEventListener("pointermove", function (e) {
-        var r = heroSection.getBoundingClientRect();
-        var nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
-        var ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
-        filmState.forEach(function (s) {
-          s.tx = nx * 22 * s.depth;
-          s.ty = ny * 16 * s.depth;
-          if (!s.raf) s.raf = requestAnimationFrame(filmFrame(s));
-        });
-      });
-      heroSection.addEventListener("pointerleave", function () {
-        filmState.forEach(function (s) { s.tx = 0; s.ty = 0; if (!s.raf) s.raf = requestAnimationFrame(filmFrame(s)); });
-      });
-    }
   }
-
-  /* ---------- Signature: scroll-pinned horizontal evening timeline ----------
-     Desktop (>=900px, no reduced motion): the section pins and pans sideways with scroll.
-     Otherwise it stays a native horizontal swipe carousel (base CSS), no JS needed. */
-  (function () {
-    var section = document.getElementById("timeline");
-    var track = document.getElementById("tlTrack");
-    var bar = document.getElementById("tlBar");
-    if (!section || !track) return;
-    var enabled = false, panDistance = 0, ticking = false;
-
-    function canPin() { return !reduce && window.matchMedia("(min-width: 900px)").matches; }
-    function measure() {
-      var vp = section.querySelector(".timeline__viewport");
-      var cs = getComputedStyle(vp);
-      var avail = vp.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-      return Math.max(0, track.scrollWidth - avail);
-    }
-    function update() {
-      ticking = false;
-      if (!enabled) return;
-      var top = -section.getBoundingClientRect().top;
-      var p = panDistance ? Math.min(Math.max(top / panDistance, 0), 1) : 0;
-      track.style.setProperty("--tl-x", (-(p * panDistance)).toFixed(1) + "px");
-      if (bar) bar.style.width = (p * 100).toFixed(2) + "%";
-    }
-    function onScroll() { if (enabled && !ticking) { ticking = true; requestAnimationFrame(update); } }
-    function layout() {
-      if (canPin()) {
-        enabled = true;
-        section.classList.add("is-pinned");
-        panDistance = measure();
-        section.style.height = (window.innerHeight + panDistance) + "px";
-        update();
-      } else {
-        enabled = false;
-        section.classList.remove("is-pinned");
-        section.style.height = "";
-        track.style.setProperty("--tl-x", "0px");
-        if (bar) bar.style.width = "0%";
-      }
-    }
-    var rt;
-    window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(layout, 160); });
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("load", layout);
-    setTimeout(layout, 450);   // re-measure after fonts/images settle
-    layout();
-  })();
 
   /* ---------- Scroll-velocity reactive marquee (subtle skew + speed) ---------- */
   (function () {

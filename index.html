@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Время Вкусов — кулинарная студия в Перми</title>
   <meta name="description" content="Камерная кулинарная студия в Перми. Готовьте ресторанные блюда от и до под руководством шефа — свидания, девичники, дни рождения, корпоративы и мастер-классы по расписанию." />
-  <meta name="theme-color" content="#2a1c14" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b8542f'/%3E%3Ctext x='16' y='23' font-size='19' font-family='Georgia,serif' text-anchor='middle' fill='%23fbf3e8'%3E%D0%92%3C/text%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#F9F1E7" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23D91E18'/%3E%3Ctext x='16' y='23' font-size='19' font-family='system-ui,sans-serif' font-weight='900' text-anchor='middle' fill='%23F9F1E7'%3E%D0%92%3C/text%3E%3C/svg%3E" />
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Время Вкусов — кулинарная студия в Перми" />
@@ -24,7 +24,7 @@
   <!-- ============ NAV ============ -->
   <header class="nav" id="nav">
     <a class="nav__logo" href="#top" aria-label="Время Вкусов — на главную">
-      <img src="assets/logo/logo-white.png" alt="Время Вкусов" />
+      <img src="assets/logo/logo-black.png" alt="Время Вкусов" />
     </a>
     <nav class="nav__links" aria-label="Основная навигация">
       <a href="#about">О студии</a>
@@ -51,34 +51,37 @@
     <a class="btn btn--primary" href="#booking">Забронировать вечер</a>
   </div>
 
-  <!-- ============ HERO ============ -->
+  <!-- ============ HERO — brand name as monumental type ============ -->
   <main id="top">
   <section class="hero" id="heroSection">
-    <span class="hero__watermark" aria-hidden="true">19:04</span>
-    <div class="hero__glow" aria-hidden="true"></div>
+    <div class="hero__bleed" aria-hidden="true">
+      <span>ВРЕМЯ</span>
+      <span>ВКУСОВ</span>
+    </div>
 
-    <div class="hero__grid">
-      <div class="hero__content">
+    <div class="hero__content">
+      <div>
         <span class="hero__kicker">
-          <svg class="hero__clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.3v5l3.4 1.9"/></svg>
+          <svg class="hero__clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.3v5l3.4 1.9"/></svg>
           Кулинарная студия · Пермь
         </span>
-
-        <h1 class="hero__headline">Вечер,<br>который <span class="hero__mark">запомнится<i class="hero__mark-bar" aria-hidden="true"></i></span></h1>
-
-        <p class="hero__sub">Камерная студия, где вы — шеф. Готовим ресторанные блюда от и до: с вином, винилом и хорошей компанией.</p>
-
-        <div class="hero__actions">
-          <a class="btn btn--primary" href="#booking">Забронировать вечер <span class="arrow">↗</span></a>
-          <a class="btn btn--ghost" href="#schedule">Расписание мастер-классов</a>
-        </div>
+        <p class="hero__tagline">Камерная студия, где вы — шеф. Готовим ресторанные блюда от и до: с вином, винилом и хорошей компанией.</p>
       </div>
-
-      <div class="hero__stack is-entering" id="heroStack" aria-hidden="true">
-        <figure class="film film--back-left"><img src="assets/img/photo-05.jpg" alt="" loading="eager" /><figcaption>18:52</figcaption></figure>
-        <figure class="film film--back-right"><img src="assets/img/photo-11.jpg" alt="" loading="eager" /><figcaption>21:16</figcaption></figure>
-        <figure class="film film--front"><img src="assets/img/photo-06.jpg" alt="" loading="eager" /><figcaption>19:04</figcaption></figure>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#booking">Забронировать вечер <span class="arrow">↗</span></a>
+        <a class="btn btn--ghost" href="#schedule">Расписание мастер-классов</a>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ SCREENING — letterboxed real photo, cinematic pause ============ -->
+  <section class="screening" id="screening">
+    <div class="screening__frame">
+      <img src="assets/img/photo-11.jpg" alt="Гости чокаются бокалами игристого на фоне стены студии Время Вкусов" loading="eager" />
+    </div>
+    <div class="screening__cap">
+      <span>Реальный вечер в студии</span>
+      <span>Пермь, ул. Леонова 49</span>
     </div>
   </section>
 
@@ -90,36 +93,15 @@
     </div>
   </div>
 
-  <!-- ============ ABOUT ============ -->
-  <section class="section" id="about">
-    <div class="container about__grid">
-      <div class="about__text">
-        <h2 class="reveal">Здесь готовят не еду —<br>впечатления</h2>
-        <p class="lead reveal" data-delay="2">Вы приготовите любимое блюдо от и до, как в ресторане, но своими руками. Продукты, рецепты, шеф рядом и атмосфера — на нас. Вам остаётся получать удовольствие и хорошую компанию.</p>
-        <p class="reveal muted" data-delay="2" style="margin-top:1rem;max-width:52ch">Организуем любое событие под ключ — свидание, день рождения, девичник, тимбилдинг, корпоратив. Или присоединяйтесь к удобной дате по расписанию: в группе до 8 человек.</p>
-        <div class="about__facts">
-          <div class="fact reveal" data-delay="1"><div class="fact__num" data-count="8">8</div><div class="fact__label">человек в группе — камерно и по-домашнему</div></div>
-          <div class="fact reveal" data-delay="2"><div class="fact__num">от и до</div><div class="fact__label">блюдо целиком, от нарезки до подачи</div></div>
-          <div class="fact reveal" data-delay="3"><div class="fact__num">6</div><div class="fact__label">форматов вечеров под любой повод</div></div>
-        </div>
-      </div>
-      <div class="about__media reveal" data-delay="2">
-        <div class="frame">
-          <img src="assets/img/photo-11.jpg" alt="Гости чокаются бокалами игристого в студии Время Вкусов" loading="lazy" />
-        </div>
-        <div class="badge">под руководством <b>шефа</b></div>
-      </div>
-    </div>
-  </section>
+  <!-- ============ WORD DIVIDER: ФОРМАТЫ ============ -->
+  <div class="word-divider">
+    <h2 class="reveal">Форматы</h2>
+    <p class="reveal" data-delay="1">Каждый вечер — со своим настроением</p>
+  </div>
 
   <!-- ============ FORMATS ============ -->
-  <section class="section" id="formats">
+  <section class="section section--tight" id="formats">
     <div class="container">
-      <div class="section-head">
-        <h2 class="reveal">Выберите свой повод</h2>
-        <p class="reveal" data-delay="1">Каждый вечер — со своим настроением. От свидания на двоих при свечах до шумного корпоратива.</p>
-      </div>
-
       <div class="formats__grid">
         <!-- Featured: date night -->
         <article class="fcard fcard--feature reveal">
@@ -132,7 +114,7 @@
               <li>романтическая атмосфера только для вас двоих</li>
               <li>индивидуальное рабочее место каждому</li>
             </ul>
-            <span class="fcard__gift">🍾 комплимент — бутылочка охлаждённого игристого</span>
+            <span class="fcard__gift">Комплимент — бутылочка охлаждённого игристого</span>
             <div class="fcard__link"><a class="textlink" href="#booking">Забронировать дату ↗</a></div>
           </div>
         </article>
@@ -144,7 +126,7 @@
             <span class="fcard__kicker">подружки</span>
             <h3>Гастро-девичник</h3>
             <p>Готовим авторские блюда друг для друга на выбор — от и до. У каждой своё рабочее место.</p>
-            <span class="fcard__gift">🍾 комплимент компании — игристое</span>
+            <span class="fcard__gift">Комплимент компании — игристое</span>
           </div>
         </article>
 
@@ -191,76 +173,48 @@
     </div>
   </section>
 
-  <!-- ============ EVENING TIMELINE (signature horizontal scroll) ============ -->
-  <section class="timeline" id="timeline" aria-label="Как проходит вечер, по часам">
-    <div class="timeline__sticky">
-      <div class="timeline__intro">
-        <p class="timeline__label">Один вечер</p>
-        <h2 class="timeline__title">по&nbsp;часам</h2>
-        <p class="timeline__hint" aria-hidden="true">крутите&nbsp;↓</p>
-      </div>
-
-      <div class="timeline__viewport">
-        <div class="timeline__track" id="tlTrack">
-          <article class="tl-step">
-            <div class="tl-time" aria-hidden="true">18:30</div>
-            <div class="tl-card">
-              <div class="tl-photo"><img src="assets/img/photo-11.jpg" alt="Встреча гостей с бокалом игристого" loading="lazy" /></div>
-              <h3>Приходите</h3>
-              <p>Встречаем бокалом игристого, выдаём фартук и знакомим с шефом. Выдыхаете — дальше только удовольствие.</p>
-            </div>
-          </article>
-
-          <article class="tl-step">
-            <div class="tl-time" aria-hidden="true">19:00</div>
-            <div class="tl-card">
-              <div class="tl-photo"><img src="assets/img/photo-06.jpg" alt="Гость готовит у плиты в пару" loading="lazy" /></div>
-              <h3>Готовите</h3>
-              <p>Каждое блюдо — от нарезки до подачи. Своими руками, но шеф рядом на каждом шаге.</p>
-            </div>
-          </article>
-
-          <article class="tl-step">
-            <div class="tl-time" aria-hidden="true">20:30</div>
-            <div class="tl-card">
-              <div class="tl-photo"><img src="assets/img/photo-14.jpg" alt="Ресторанная подача гребешков" loading="lazy" /></div>
-              <h3>Подаёте</h3>
-              <p>Выкладываете на тарелку как в ресторане. Тот самый момент, когда сам не веришь, что это приготовил ты.</p>
-            </div>
-          </article>
-
-          <article class="tl-step">
-            <div class="tl-time" aria-hidden="true">21:00</div>
-            <div class="tl-card">
-              <div class="tl-photo"><img src="assets/img/photo-10.jpg" alt="Стол при свечах с вином и винилом" loading="lazy" /></div>
-              <h3>Ужинаете</h3>
-              <p>Садитесь за стол. Вино под каждое блюдо, винил, разговоры и никакой спешки.</p>
-            </div>
-          </article>
-
-          <article class="tl-step">
-            <div class="tl-time" aria-hidden="true">22:30</div>
-            <div class="tl-card">
-              <div class="tl-photo"><img src="assets/img/photo-05.jpg" alt="Довольные гости после мастер-класса" loading="lazy" /></div>
-              <h3>Уносите</h3>
-              <p>Забираете рецепты, пару новых кулинарных приёмов и вечер, который ещё долго будете пересматривать в телефоне.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-
-      <div class="tl-rail" aria-hidden="true"><span id="tlBar"></span></div>
-    </div>
+  <!-- ============ MANIFESTO ============ -->
+  <section class="manifesto" id="about">
+    <div class="manifesto__text reveal">Здесь готовят не еду — впечатления. Вы приготовите любимое блюдо от и до, как в ресторане, но своими руками.</div>
+    <div class="manifesto__text reveal" data-delay="1">Продукты, рецепты, шеф рядом и атмосфера — на нас. Организуем любое событие под ключ: свидание, день рождения, девичник, тимбилдинг, корпоратив.</div>
   </section>
 
-  <!-- ============ SCHEDULE / MENU ============ -->
-  <section class="section" id="schedule">
-    <div class="container">
-      <div class="section-head">
-        <h2 class="reveal">Ближайшие мастер-классы</h2>
-        <p class="reveal" data-delay="1">Расписание на июль. Присоединяйтесь к открытым датам — авторское меню и игристое включены.</p>
+  <!-- ============ STATS ROWS ============ -->
+  <div class="container">
+    <div class="stats reveal">
+      <div class="stat-row">
+        <div class="stat-row__num" data-count="8">8</div>
+        <div class="stat-row__label">человек в группе — камерно и по-домашнему</div>
       </div>
+      <div class="stat-row">
+        <div class="stat-row__num">От и до</div>
+        <div class="stat-row__label">блюдо целиком, от нарезки до подачи</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-row__num">6</div>
+        <div class="stat-row__label">форматов вечеров под любой повод</div>
+      </div>
+    </div>
+  </div>
 
+  <!-- ============ SPOTLIGHT ============ -->
+  <section class="spotlight">
+    <span class="spotlight__word" aria-hidden="true">МОМЕНТЫ</span>
+    <figure class="spotlight__photo reveal">
+      <img src="assets/img/photo-03.jpg" alt="Гостья держит торт со свечами у стены студии Время Вкусов" loading="lazy" />
+      <figcaption class="spotlight__cap">С днём рождения</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ WORD DIVIDER: РАСПИСАНИЕ ============ -->
+  <div class="word-divider">
+    <h2 class="reveal">Расписание</h2>
+    <p class="reveal" data-delay="1">Ближайшие открытые мастер-классы на июль</p>
+  </div>
+
+  <!-- ============ SCHEDULE / MENU ============ -->
+  <section class="section section--tight" id="schedule">
+    <div class="container">
       <div class="schedule__grid">
         <div class="sched-list">
           <div class="event reveal">
@@ -277,7 +231,7 @@
             <div class="event__body">
               <h3>Страчателла &amp; вителло тоннато</h3>
               <div class="dishes">Салат с томатами и страчателлой под соусом песто · Телятина вителло тоннато</div>
-              <span class="tag">⛵ Гастротур под парусами · вино под каждое блюдо</span>
+              <span class="tag">Гастротур под парусами · вино под каждое блюдо</span>
             </div>
             <div class="event__aside"><div class="event__price">6000 ₽</div><a class="textlink event__join" href="#booking">Присоединиться ↗</a></div>
           </div>
@@ -305,7 +259,7 @@
             <div class="event__body">
               <h3>Телятина &amp; рёбра BBQ</h3>
               <div class="dishes">Тёплый салат с телятиной и печёными овощами · Рёбра BBQ с бейби-картофелем</div>
-              <span class="tag">🍺 Дегустация импортного пенного · 3 страны</span>
+              <span class="tag">Дегустация импортного пенного · 3 страны</span>
             </div>
             <div class="event__aside"><div class="event__price">3900 ₽</div><a class="textlink event__join" href="#booking">Присоединиться ↗</a></div>
           </div>
@@ -323,14 +277,15 @@
     </div>
   </section>
 
-  <!-- ============ ATMOSPHERE GALLERY ============ -->
-  <section class="section" id="atmosphere">
-    <div class="container">
-      <div class="section-head">
-        <h2 class="reveal">Как это выглядит вживую</h2>
-        <p class="reveal" data-delay="1">Тёплый свет, пар над сковородой, бокалы и смех. Лучше один раз увидеть.</p>
-      </div>
+  <!-- ============ WORD DIVIDER: АТМОСФЕРА ============ -->
+  <div class="word-divider">
+    <h2 class="reveal">Атмосфера</h2>
+    <p class="reveal" data-delay="1">Тёплый свет, пар над сковородой, бокалы и смех</p>
+  </div>
 
+  <!-- ============ ATMOSPHERE GALLERY ============ -->
+  <section class="section section--tight" id="atmosphere">
+    <div class="container">
       <div class="gallery reveal">
         <!-- Big video-ready tile (drop assets/video/atmosphere.mp4) -->
         <a class="gtile g-a gtile--video" href="https://www.instagram.com/vremyvkusov_perm" target="_blank" rel="noopener" aria-label="Смотреть видео из студии в Instagram">
@@ -372,7 +327,7 @@
   </section>
 
   <!-- ============ REVIEWS ============ -->
-  <section class="section" id="reviews">
+  <section class="section section--tight" id="reviews">
     <div class="container">
       <div class="section-head">
         <h2 class="reveal">Что говорят гости</h2>
@@ -406,8 +361,8 @@
     </div>
   </section>
 
-  <!-- ============ BOOKING ============ -->
-  <section class="section booking" id="booking">
+  <!-- ============ BOOKING (dark inversion) ============ -->
+  <section class="section booking section--ink" id="booking">
     <div class="container booking__wrap">
       <div class="booking__intro">
         <h2 class="reveal">Оставьте заявку —<br>мы свяжемся с вами</h2>
@@ -479,11 +434,12 @@
   </main>
 
   <!-- ============ FOOTER ============ -->
-  <footer class="footer">
+  <footer class="footer section--ink">
+    <span class="footer__wordmark" aria-hidden="true">ВРЕМЯ ВКУСОВ</span>
     <div class="container">
       <div class="footer__grid">
         <div class="footer__brand">
-          <div class="footer__logo"><img src="assets/logo/logo-white.png" alt="Время Вкусов" /></div>
+          <div class="footer__logo"><img src="assets/logo/logo-black.png" alt="Время Вкусов" /></div>
           <p>Камерная кулинарная студия в Перми. Готовим ресторанные блюда от и до под руководством шефа — для взрослых и детей.</p>
           <div class="footer__socials">
             <a href="https://www.instagram.com/vremyvkusov_perm" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
