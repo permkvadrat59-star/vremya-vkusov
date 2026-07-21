@@ -51,15 +51,33 @@
     <a class="btn btn--primary" href="#booking">Забронировать вечер</a>
   </div>
 
-  <!-- ============ HERO — brand name as monumental type ============ -->
+  <!-- ============ HERO REEL — pinned wordmark over a scroll-scrubbed video zoom ============ -->
   <main id="top">
-  <section class="hero" id="heroSection">
-    <div class="hero__bleed" aria-hidden="true">
-      <span>ВРЕМЯ</span>
-      <span>ВКУСОВ</span>
-    </div>
+  <section class="hero-reel" id="heroReel">
+    <div class="hero-reel__pin">
+      <figure class="hero-reel__media">
+        <video id="heroReelVideo" muted loop playsinline preload="auto" poster="assets/img/photo-06.jpg" aria-label="Атмосфера студии Время Вкусов">
+          <!-- Drop a real clip here: assets/video/hero.mp4 (falls back to the poster photo until then) -->
+          <source src="assets/video/hero.mp4" type="video/mp4" />
+        </video>
+      </figure>
+      <div class="hero-reel__scrim" aria-hidden="true"></div>
 
-    <div class="hero__content">
+      <div class="hero-reel__bleed" aria-hidden="true">
+        <span>ВРЕМЯ</span>
+        <span>ВКУСОВ</span>
+      </div>
+
+      <button class="hero-reel__toggle" id="heroReelToggle" type="button" aria-pressed="true" aria-label="Поставить видео на паузу">
+        <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+        <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ HERO INTRO — kicker / tagline / CTA, below the reel ============ -->
+  <section class="hero-intro">
+    <div class="hero-intro__inner">
       <div>
         <span class="hero__kicker">
           <svg class="hero__clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.3v5l3.4 1.9"/></svg>
@@ -71,17 +89,6 @@
         <a class="btn btn--primary" href="#booking">Забронировать вечер <span class="arrow">↗</span></a>
         <a class="btn btn--ghost" href="#schedule">Расписание мастер-классов</a>
       </div>
-    </div>
-  </section>
-
-  <!-- ============ SCREENING — letterboxed real photo, cinematic pause ============ -->
-  <section class="screening" id="screening">
-    <div class="screening__frame">
-      <img src="assets/img/photo-11.jpg" alt="Гости чокаются бокалами игристого на фоне стены студии Время Вкусов" loading="eager" />
-    </div>
-    <div class="screening__cap">
-      <span>Реальный вечер в студии</span>
-      <span>Пермь, ул. Леонова 49</span>
     </div>
   </section>
 

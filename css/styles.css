@@ -138,14 +138,14 @@ p { text-wrap: pretty; }
   transition: background-color 0.5s var(--ease-out), backdrop-filter 0.5s, padding 0.4s, box-shadow 0.5s;
 }
 .nav.is-scrolled {
-  background: color-mix(in oklab, var(--bg) 88%, transparent);
+  background: color-mix(in oklab, var(--bg) 97%, transparent);
   backdrop-filter: blur(14px) saturate(1.2);
   box-shadow: 0 1px 0 var(--line-soft);
   padding-block: clamp(0.6rem, 1vw, 0.9rem);
 }
 /* Nav flips to dark chrome once it overlaps the ink-coloured booking/footer zone */
 .nav.is-dark { color: var(--bg); }
-.nav.is-dark.is-scrolled { background: color-mix(in oklab, var(--ink) 88%, transparent); box-shadow: 0 1px 0 color-mix(in oklab, var(--bg) 14%, transparent); }
+.nav.is-dark.is-scrolled { background: color-mix(in oklab, var(--ink) 97%, transparent); box-shadow: 0 1px 0 color-mix(in oklab, var(--bg) 14%, transparent); }
 .nav.is-dark .nav__logo img { filter: invert(1) brightness(1.6); }
 .nav.is-dark .nav__links a, .nav.is-dark .nav__phone { color: var(--bg); }
 .nav.is-dark .nav__burger span, .nav.is-dark .nav__burger span::before, .nav.is-dark .nav__burger span::after { background: var(--bg); }
@@ -170,54 +170,77 @@ body.menu-open .nav__burger span::before { top: 0; transform: rotate(45deg); }
 body.menu-open .nav__burger span::after { top: 0; transform: rotate(-45deg); }
 
 /* ============================================================
-   HERO — brand name as monumental bleeding type (Society Studios move),
-   Peaceput cream ground. Kicker/tagline/CTA anchored below the type.
+   HERO REEL — pinned monumental wordmark over a video panel that
+   scales from a small inset frame to full-bleed as you scroll
+   (Society Studios' actual hero mechanic: sticky text, scroll-scrubbed
+   video zoom). Falls back to a static contained frame with no motion
+   when reduced-motion or JS-less.
    ============================================================ */
-.hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; overflow: clip; background: var(--bg); padding-block: clamp(6rem, 10vh, 8rem) clamp(2.5rem, 5vh, 4rem); }
-
-.hero__bleed {
-  display: flex; flex-direction: column; align-items: center;
-  line-height: 0.84; margin-inline: calc(var(--gutter) * -1.4);
-  user-select: none;
+.hero-reel { position: relative; background: var(--bg); }
+.hero-reel__pin {
+  position: relative; height: 100svh; overflow: clip;
+  display: flex; align-items: center; justify-content: center;
 }
-.hero__bleed span {
+.hero-reel.is-pinned .hero-reel__pin { position: sticky; top: 0; }
+
+.hero-reel__media {
+  position: absolute; inset: 0; margin: auto;
+  width: 100%; height: 100%;
+  transform: scale(var(--reel-scale, 1));
+  transform-origin: center center;
+  box-shadow: 0 40px 90px -30px color-mix(in oklab, var(--ink) 45%, transparent);
+  transition: box-shadow 0.4s;
+  will-change: transform;
+}
+.hero-reel__media video, .hero-reel__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.hero-reel__scrim {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(60% 70% at 50% 50%, color-mix(in oklab, var(--ink) 45%, transparent), transparent 100%);
+}
+.hero-reel__bleed {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column; align-items: center;
+  line-height: 0.84; pointer-events: none; user-select: none;
+}
+.hero-reel__bleed span {
   font-family: var(--ff-display); font-weight: 900;
   font-size: clamp(4.6rem, 21vw, 19rem);
-  letter-spacing: -0.05em;
-  color: var(--ink);
-  white-space: nowrap;
+  letter-spacing: -0.05em; color: var(--bg); white-space: nowrap;
+  text-shadow: 0 2px 40px color-mix(in oklab, var(--ink) 55%, transparent);
 }
-.hero__bleed span:last-child { color: var(--accent); }
 
-.hero__content {
-  position: relative; z-index: 1;
+.hero-reel__toggle {
+  position: absolute; z-index: 3; right: clamp(1.2rem, 3vw, 2.4rem); bottom: clamp(1.2rem, 3vw, 2.4rem);
+  width: 52px; height: 52px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: color-mix(in oklab, var(--ink) 65%, transparent);
+  color: var(--bg); backdrop-filter: blur(6px);
+  transition: transform 0.35s var(--ease-out), background-color 0.3s;
+}
+.hero-reel__toggle:hover { background: var(--ink); transform: scale(1.08); }
+.hero-reel__toggle svg { width: 18px; height: 18px; }
+.hero-reel__toggle .icon-play { display: none; margin-left: 2px; }
+.hero-reel__toggle[aria-pressed="false"] .icon-pause { display: none; }
+.hero-reel__toggle[aria-pressed="false"] .icon-play { display: block; }
+@media (max-width: 640px) { .hero-reel__toggle { width: 44px; height: 44px; } .hero-reel__toggle svg { width: 15px; height: 15px; } }
+
+/* Static (unpinned) fallback: normal stacked flow, no scroll-jack */
+.hero-reel:not(.is-pinned) .hero-reel__pin { height: auto; padding-block: clamp(3rem, 8vh, 5rem); flex-direction: column; gap: 1.6rem; }
+.hero-reel:not(.is-pinned) .hero-reel__media { position: relative; inset: auto; width: min(100% - var(--gutter) * 2, 1100px); aspect-ratio: 16/9; transform: none; }
+
+/* ---------- Intro: kicker / tagline / CTA, below the reel ---------- */
+.hero-intro { background: var(--bg); padding-block: clamp(2.5rem, 5vh, 4rem); }
+.hero-intro__inner {
   width: min(100% - var(--gutter) * 2, var(--container)); margin-inline: auto;
-  margin-top: clamp(2rem, 5vh, 3.5rem);
   display: grid; grid-template-columns: 1fr; gap: 1.6rem; align-items: end;
 }
-@media (min-width: 860px) { .hero__content { grid-template-columns: 1.1fr 0.9fr; gap: 3rem; } }
-
+@media (min-width: 860px) { .hero-intro__inner { grid-template-columns: 1.1fr 0.9fr; gap: 3rem; } }
 .hero__kicker { display: inline-flex; align-items: center; gap: 0.55em; color: var(--ink); font-weight: 700; font-size: var(--step--1); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.9rem; }
 .hero__clock { width: 15px; height: 15px; flex: none; color: var(--accent); }
 .hero__tagline { font-size: var(--step-1); color: var(--muted); max-width: 46ch; }
-
 .hero__actions { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
 @media (min-width: 860px) { .hero__actions { justify-self: end; } }
-
-/* ---------- Screening: letterboxed real photo moment ---------- */
-.screening { background: var(--bg); padding-block: 0 clamp(3rem, 6vw, 5rem); }
-.screening__frame {
-  width: min(100% - var(--gutter) * 2, 1600px); margin-inline: auto;
-  aspect-ratio: 16/8; overflow: hidden; position: relative;
-  box-shadow: 0 1px 0 var(--line-soft);
-}
-.screening__frame img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); transition: transform 6s var(--ease-out); }
-.screening.is-in .screening__frame img { transform: scale(1); }
-.screening__cap {
-  width: min(100% - var(--gutter) * 2, 1600px); margin-inline: auto;
-  margin-top: 0.9rem; font-size: var(--step--1); color: var(--muted);
-  letter-spacing: 0.03em; display: flex; justify-content: space-between;
-}
 
 /* ============================================================
    WORD DIVIDER — massive centered single word (Society "PEOPLE" move)
@@ -494,7 +517,7 @@ body.menu-open .nav__burger span::after { top: 0; transform: rotate(-45deg); }
 
 @media (prefers-reduced-motion: reduce) {
   .marquee__track { animation: none; }
-  .screening__frame img { transition: none; transform: none; }
+  .hero-reel__media { transform: none !important; }
   .js .reveal { opacity: 1 !important; transform: none !important; transition: none; }
   * { scroll-behavior: auto !important; }
 }

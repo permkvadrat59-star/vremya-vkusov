@@ -92,17 +92,64 @@
     counters.forEach(function (el) { cio.observe(el); });
   }
 
-  /* ---------- Screening: settle the Ken-Burns zoom once the frame is in view ---------- */
+  /* ---------- Hero reel: pinned wordmark + scroll-scrubbed video zoom (Society Studios mechanic) ----------
+     The section pins for one viewport height's worth of extra scroll; the media panel
+     scales from a small inset frame (~0.55x) up to full-bleed (1x) as that scroll happens.
+     Falls back to a normal static block (no pin, no scale) under reduced-motion or narrow support. */
   (function () {
-    var frame = document.getElementById("screening");
-    if (!frame) return;
-    if (reduce || !("IntersectionObserver" in window)) { frame.classList.add("is-in"); return; }
-    var sio = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) { frame.classList.add("is-in"); sio.unobserve(entry.target); }
+    var section = document.getElementById("heroReel");
+    var media = section && section.querySelector(".hero-reel__media");
+    var video = document.getElementById("heroReelVideo");
+    var toggle = document.getElementById("heroReelToggle");
+    if (!section || !media) return;
+
+    var enabled = false, panDistance = 0, ticking = false;
+    var START_SCALE = 0.55;
+
+    function canPin() { return !reduce && "IntersectionObserver" in window; }
+    function update() {
+      ticking = false;
+      if (!enabled) return;
+      var top = -section.getBoundingClientRect().top;
+      var p = panDistance ? Math.min(Math.max(top / panDistance, 0), 1) : 0;
+      var scale = START_SCALE + (1 - START_SCALE) * p;
+      media.style.setProperty("--reel-scale", scale.toFixed(4));
+      media.style.boxShadow = "0 40px 90px -30px color-mix(in oklab, var(--ink) " + Math.round(45 * (1 - p)) + "%, transparent)";
+    }
+    function onScroll() { if (enabled && !ticking) { ticking = true; requestAnimationFrame(update); } }
+    function layout() {
+      if (canPin()) {
+        enabled = true;
+        section.classList.add("is-pinned");
+        panDistance = Math.round(window.innerHeight * 1.1);
+        section.style.height = (window.innerHeight + panDistance) + "px";
+        update();
+      } else {
+        enabled = false;
+        section.classList.remove("is-pinned");
+        section.style.height = "";
+        media.style.removeProperty("--reel-scale");
+        media.style.boxShadow = "";
+      }
+    }
+    var rt;
+    window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(layout, 160); });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    setTimeout(layout, 400);   // re-measure after fonts/poster settle
+    layout();
+
+    // Play/pause control — real, functional, and defaults to playing.
+    if (video && toggle) {
+      function setPressed(playing) { toggle.setAttribute("aria-pressed", playing ? "true" : "false"); toggle.setAttribute("aria-label", playing ? "Поставить видео на паузу" : "Включить видео"); }
+      toggle.addEventListener("click", function () {
+        if (video.paused) { video.play().catch(function () {}); setPressed(true); }
+        else { video.pause(); setPressed(false); }
       });
-    }, { threshold: 0.3 });
-    sio.observe(frame);
+      video.addEventListener("play", function () { setPressed(true); });
+      video.addEventListener("pause", function () { setPressed(false); });
+      if (reduce) { video.pause(); setPressed(false); }
+      else { video.play().catch(function () { setPressed(false); }); }
+    }
   })();
 
   /* ---------- Atmosphere: play video tiles on hover if a source exists ---------- */
